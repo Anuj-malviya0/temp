@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NeetCode 150 Tracker</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --easy:#22c55e;
+    --medium:#f59e0b;
+    --hard:#ef4444;
+
+    --text:#111827;
+    --sub:#6b7280;
+    --border:#e5e7eb;
+    --section:#0f172a;
+    --bg:#ffffff;
+}
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    margin:0;
+    padding:40px;
+    line-height:1.45;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+}
+
+.header{
+    margin-bottom:40px;
+}
+
+.header h1{
+    font-size:42px;
+    font-weight:700;
+    margin:0;
+    letter-spacing:-1px;
+}
+
+.header p{
+    margin-top:10px;
+    color:var(--sub);
+    font-size:16px;
+}
+
+.section{
+    margin-bottom:42px;
+    page-break-inside:avoid;
+}
+
+.section-title{
+    font-size:30px;
+    font-weight:700;
+    margin-bottom:18px;
+    padding-bottom:10px;
+    border-bottom:2px solid var(--border);
+    color:var(--section);
+    letter-spacing:-0.5px;
+}
+
+.questions{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px 24px;
+}
+
+.question{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:10px 14px;
+    min-height:50px;
+}
+
+.left{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:15px;
+}
+
+.checkbox{
+    width:18px;
+    height:18px;
+    border:2px solid #9ca3af;
+    border-radius:5px;
+    flex-shrink:0;
+}
+
+.difficulty{
+    width:14px;
+    height:14px;
+    border-radius:50%;
+    flex-shrink:0;
+}
+
+.easy{ background:var(--easy); }
+.medium{ background:var(--medium); }
+.hard{ background:var(--hard); }
+
+.legend{
+    margin-top:50px;
+    border-top:2px solid var(--border);
+    padding-top:24px;
+}
+
+.legend h3{
+    margin:0 0 16px;
+    font-size:22px;
+}
+
+.legend-items{
+    display:flex;
+    gap:28px;
+    flex-wrap:wrap;
+}
+
+.legend-item{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:var(--sub);
+    font-size:15px;
+}
+
+@media print{
+    body{
+        padding:24px;
+    }
+
+    .section{
+        break-inside:avoid;
+    }
+
+    .question{
+        break-inside:avoid;
+    }
+}
+
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="header">
+    <h1></h1>
+    <p></p>
+</div>
+
+<script>
+const sections = [
+{
+name:"Arrays & Hashing",
+questions:[
+["Contains Duplicate","easy"],
+["Valid Anagram","easy"],
+["Two Sum","easy"],
+["Group Anagrams","medium"],
+["Top K Frequent Elements","medium"],
+["Encode and Decode Strings","medium"],
+["Product of Array Except Self","medium"],
+["Valid Sudoku","medium"],
+["Longest Consecutive Sequence","medium"]
+]
+},
+{
+name:"Two Pointers",
+questions:[
+["Valid Palindrome","easy"],
+["Two Sum II – Input Array Is Sorted","medium"],
+["3Sum","medium"],
+["Container With Most Water","medium"],
+["Trapping Rain Water","hard"]
+]
+},
+{
+name:"Sliding Window",
+questions:[
+["Best Time to Buy and Sell Stock","easy"],
+["Longest Substring Without Repeating Characters","medium"],
+["Longest Repeating Character Replacement","medium"],
+["Permutation in String","medium"],
+["Minimum Window Substring","hard"],
+["Sliding Window Maximum","hard"]
+]
+},
+{
+name:"Stack",
+questions:[
+["Valid Parentheses","easy"],
+["Min Stack","medium"],
+["Evaluate Reverse Polish Notation","medium"],
+["Generate Parentheses","medium"],
+["Daily Temperatures","medium"],
+["Car Fleet","medium"],
+["Largest Rectangle in Histogram","hard"]
+]
+},
+{
+name:"Binary Search",
+questions:[
+["Binary Search","easy"],
+["Search a 2D Matrix","medium"],
+["Koko Eating Bananas","medium"],
+["Find Minimum in Rotated Sorted Array","medium"],
+["Search in Rotated Sorted Array","medium"],
+["Time Based Key Value Store","medium"],
+["Median of Two Sorted Arrays","hard"]
+]
+},
+{
+name:"Linked List",
+questions:[
+["Reverse Linked List","easy"],
+["Merge Two Sorted Lists","easy"],
+["Reorder List","medium"],
+["Remove Nth Node From End of List","medium"],
+["Copy List With Random Pointer","medium"],
+["Add Two Numbers","medium"],
+["Linked List Cycle","easy"],
+["Find the Duplicate Number","medium"],
+["LRU Cache","medium"],
+["Merge K Sorted Lists","hard"],
+["Reverse Nodes in K-Group","hard"]
+]
+},
+{
+name:"Trees",
+questions:[
+["Invert Binary Tree","easy"],
+["Maximum Depth of Binary Tree","easy"],
+["Diameter of Binary Tree","easy"],
+["Balanced Binary Tree","easy"],
+["Same Tree","easy"],
+["Subtree of Another Tree","easy"],
+["Lowest Common Ancestor of BST","medium"],
+["Binary Tree Level Order Traversal","medium"],
+["Binary Tree Right Side View","medium"],
+["Count Good Nodes in Binary Tree","medium"],
+["Validate Binary Search Tree","medium"],
+["Kth Smallest Element in BST","medium"],
+["Construct Binary Tree from Preorder and Inorder Traversal","medium"],
+["Binary Tree Maximum Path Sum","hard"],
+["Serialize and Deserialize Binary Tree","hard"]
+]
+},
+{
+name:"Heap / Priority Queue",
+questions:[
+["Kth Largest Element in a Stream","easy"],
+["Last Stone Weight","easy"],
+["K Closest Points to Origin","medium"],
+["Kth Largest Element in an Array","medium"],
+["Task Scheduler","medium"],
+["Design Twitter","medium"],
+["Find Median from Data Stream","hard"]
+]
+},
+{
+name:"Backtracking",
+questions:[
+["Subsets","medium"],
+["Combination Sum","medium"],
+["Permutations","medium"],
+["Subsets II","medium"],
+["Combination Sum II","medium"],
+["Word Search","medium"],
+["Palindrome Partitioning","medium"],
+["Letter Combinations of a Phone Number","medium"],
+["N-Queens","hard"],
+["Sudoku Solver","hard"]
+]
+},
+{
+name:"Tries",
+questions:[
+["Implement Trie (Prefix Tree)","medium"],
+["Design Add and Search Words Data Structure","medium"],
+["Word Search II","hard"]
+]
+},
+{
+name:"Graphs",
+questions:[
+["Number of Islands","medium"],
+["Clone Graph","medium"],
+["Max Area of Island","medium"],
+["Pacific Atlantic Water Flow","medium"],
+["Surrounded Regions","medium"],
+["Rotting Oranges","medium"],
+["Walls and Gates","medium"],
+["Course Schedule","medium"],
+["Course Schedule II","medium"],
+["Redundant Connection","medium"],
+["Number of Connected Components in an Undirected Graph","medium"],
+["Graph Valid Tree","medium"],
+["Word Ladder","hard"]
+]
+},
+{
+name:"Advanced Graphs",
+questions:[
+["Reconstruct Itinerary","hard"],
+["Min Cost to Connect All Points","medium"],
+["Network Delay Time","medium"],
+["Swim in Rising Water","hard"],
+["Alien Dictionary","hard"],
+["Cheapest Flights Within K Stops","medium"]
+]
+},
+{
+name:"1-D Dynamic Programming",
+questions:[
+["Climbing Stairs","easy"],
+["Min Cost Climbing Stairs","easy"],
+["House Robber","medium"],
+["House Robber II","medium"],
+["Longest Palindromic Substring","medium"],
+["Palindromic Substrings","medium"],
+["Decode Ways","medium"],
+["Coin Change","medium"],
+["Maximum Product Subarray","medium"],
+["Word Break","medium"],
+["Longest Increasing Subsequence","medium"],
+["Partition Equal Subset Sum","medium"]
+]
+},
+{
+name:"2-D Dynamic Programming",
+questions:[
+["Unique Paths","medium"],
+["Longest Common Subsequence","medium"],
+["Best Time to Buy and Sell Stock with Cooldown","medium"],
+["Coin Change II","medium"],
+["Target Sum","medium"],
+["Interleaving String","medium"],
+["Longest Increasing Path in a Matrix","hard"],
+["Distinct Subsequences","hard"],
+["Edit Distance","hard"],
+["Burst Balloons","hard"],
+["Regular Expression Matching","hard"]
+]
+},
+{
+name:"Greedy",
+questions:[
+["Maximum Subarray","medium"],
+["Jump Game","medium"],
+["Jump Game II","medium"],
+["Gas Station","medium"],
+["Hand of Straights","medium"],
+["Merge Triplets to Form Target Triplet","medium"],
+["Partition Labels","medium"],
+["Valid Parenthesis String","medium"]
+]
+},
+{
+name:"Intervals",
+questions:[
+["Insert Interval","medium"],
+["Merge Intervals","medium"],
+["Non-overlapping Intervals","medium"],
+["Meeting Rooms","easy"],
+["Meeting Rooms II","medium"],
+["Minimum Interval to Include Each Query","hard"]
+]
+},
+{
+name:"Math & Geometry",
+questions:[
+["Rotate Image","medium"],
+["Spiral Matrix","medium"],
+["Set Matrix Zeroes","medium"],
+["Happy Number","easy"],
+["Plus One","easy"],
+["Pow(x, n)","medium"],
+["Multiply Strings","medium"],
+["Detect Squares","medium"]
+]
+},
+{
+name:"Bit Manipulation",
+questions:[
+["Single Number","easy"],
+["Number of 1 Bits","easy"],
+["Counting Bits","easy"],
+["Reverse Bits","easy"],
+["Missing Number","easy"],
+["Sum of Two Integers","medium"],
+["Reverse Integer","medium"]
+]
+}
+];
+
+const container = document.querySelector('.container');
+
+sections.forEach(section => {
+
+    const sectionDiv = document.createElement('div');
+    sectionDiv.className = 'section';
+
+    sectionDiv.innerHTML = `
+        <div class="section-title">${section.name}</div>
+        <div class="questions">
+            ${section.questions.map(q => `
+                <div class="question">
+                    <div class="left">
+                        <div class="checkbox"></div>
+                        <span>${q[0]}</span>
+                    </div>
+                    <div class="difficulty ${q[1]}"></div>
+                </div>
+            `).join('')}
+        </div>
+    `;
+
+    container.appendChild(sectionDiv);
+});
+</script>
+
+<div class="legend">
+    <h3>Difficulty</h3>
+
+    <div class="legend-items">
+        <div class="legend-item">
+            <div class="difficulty easy"></div>
+            <span>Easy</span>
+        </div>
+
+        <div class="legend-item">
+            <div class="difficulty medium"></div>
+            <span>Medium</span>
+        </div>
+
+        <div class="legend-item">
+            <div class="difficulty hard"></div>
+            <span>Hard</span>
+        </div>
+    </div>
+</div>
+
+</div>
+</body>
+</html>
